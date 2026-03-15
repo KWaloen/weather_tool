@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "weather-tool"
+version = "1.0.0"
+requires-python = ">=3.8"
+dependencies = [
+    "geocoder",
+    "requests",
+]
+
+[project.scripts]
+weather = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
