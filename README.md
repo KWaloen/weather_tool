@@ -9,6 +9,10 @@ A terminal weather forecast tool powered by the [YR/MET Norway API](https://api.
 - Shows a 3-day forecast by default, or today-only with `now`
 - Renders a formatted table with icons, temperature range, rain, and wind
 
+
+![alt text](image.png)
+
+
 ## Installation
 
 ```bash
