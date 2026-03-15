@@ -14,10 +14,21 @@ A terminal weather forecast tool powered by the [YR/MET Norway API](https://api.
 ```bash
 git clone <repo>
 cd weather_tool
-./setup.sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
-Requires Python and pip. [pipx](https://pipx.pypa.io/) will be installed automatically if not already present.
+Then add an alias to your `~/.zshrc`:
+
+```bash
+alias weather='/path/to/weather_tool/.venv/bin/python /path/to/weather_tool/main.py'
+```
+
+Reload your shell:
+
+```bash
+source ~/.zshrc
+```
 
 ## Usage
 
