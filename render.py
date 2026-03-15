@@ -2,6 +2,20 @@ import unicodedata
 from itertools import groupby
 from parse import ForecastEntry
 
+CONDITION_ICONS = {
+    "clearsky": "☀️",
+    "fair": "⛅",
+    "partlycloudy": "⛅",
+    "cloudy": "☁️",
+    "heavyrain": "🌧️",
+    "lightrain": "🌦️",
+    "rain": "🌧️",
+    "snow": "❄️",
+    "sleet": "🌨️",
+    "fog": "🌫️",
+    "thunder": "🌩️",
+}
+
 # Visual width of content between │ borders
 INNER = 66
 
@@ -14,6 +28,10 @@ _COND_TOKENS = sorted([
 ], key=len, reverse=True)
 
 _SKIP_TOKENS = {"day", "night", "polartwilight"}
+
+
+def _icon(condition: str) -> str:
+    return next((v for k, v in CONDITION_ICONS.items() if k in condition), "  ")
 
 
 def _fmt_condition(s: str) -> str:
@@ -51,6 +69,10 @@ def _vlen(s: str) -> int:
 
 def _ljust(s: str, width: int) -> str:
     return s + " " * max(0, width - _vlen(s))
+
+
+def _rjust(s: str, width: int) -> str:
+    return " " * max(0, width - _vlen(s)) + s
 
 
 def _center(s: str, width: int) -> str:
@@ -104,7 +126,9 @@ def render_entries(entries: list[ForecastEntry], city: str, country: str) -> Non
         for e in day_list:
             ess = e.essential
             hour = ess.time.strftime("%H:%M")
-            cond = _fmt_condition(ess.condition)[:C_COND].rjust(C_COND)
+            icon = _icon(ess.condition)
+            text = _fmt_condition(ess.condition)[:C_COND - _vlen(icon) - 1]
+            cond = _rjust(f"{icon} {text}", C_COND)
             temp = f"{ess.temperature:>{C_TEMP}.1f}°C"[: C_TEMP]
             rain = f"{ess.precipitation_mm:.1f}mm".rjust(C_RAIN)
             wind = f"{ess.wind_speed:.1f}m/s {ess.wind_direction:.0f}°".rjust(C_WIND)
