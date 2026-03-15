@@ -20,8 +20,12 @@ def run_weather_tool(city=None, today_only=False):
     render_entries(entries, resolved_city, country)
 
 
-if __name__ == "__main__":
+def main():
     args = sys.argv[1:]
     today_only = "now" in args
     city_arg = next((a for a in args if a != "now"), None)
     run_weather_tool(city_arg, today_only)
+
+
+if __name__ == "__main__":
+    main()

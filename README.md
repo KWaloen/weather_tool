@@ -12,16 +12,20 @@ A terminal weather forecast tool powered by the [YR/MET Norway API](https://api.
 ## Installation
 
 ```bash
-pip install -r requirements.txt
+git clone <repo>
+cd weather_tool
+./setup.sh
 ```
+
+Requires Python and pip. [pipx](https://pipx.pypa.io/) will be installed automatically if not already present.
 
 ## Usage
 
 ```bash
-python main.py                  # 3-day forecast for current location
-python main.py now              # today's forecast for current location
-python main.py tokyo            # 3-day forecast for Tokyo
-python main.py tokyo now        # today's forecast for Tokyo
+weather                  # 3-day forecast for current location
+weather now              # today's forecast for current location
+weather tokyo            # 3-day forecast for Tokyo
+weather tokyo now        # today's forecast for Tokyo
 ```
 
 ## Dependencies
